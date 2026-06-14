@@ -10,7 +10,7 @@ use Symfony\AI\Platform\Message\MessageBag;
 use Symfony\AI\Platform\PlatformInterface;
 use Symfony\AI\Platform\Result\TextResult;
 
-class MyRunner
+class MyAgent
 {
     private Agent $agent;
 
