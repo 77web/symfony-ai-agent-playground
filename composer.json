@@ -14,6 +14,7 @@
     "require": {
         "php": "8.5",
         "symfony/ai-agent": "^0.9.0",
-        "symfony/ai-store": "^0.9.0"
+        "symfony/ai-store": "^0.9.0",
+        "symfony/ai-claude-code-platform": "^0.9.0"
     }
 }
