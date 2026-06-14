@@ -1,0 +1,17 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use Nanaweb\SymfonyAiPlayground\PHPAssistantCommand;
+use Symfony\Component\Console\Application;
+
+require __DIR__ . '/vendor/autoload.php';
+
+$container = require __DIR__ . '/config.php';
+$container->compile();
+
+$application = new Application('PHP Assistant', '1.0.0');
+$application->addCommand($container->get(PHPAssistantCommand::class));
+$application->setDefaultCommand('php-assistant', true);
+$application->run();
