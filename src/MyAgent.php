@@ -18,23 +18,19 @@ class MyAgent
         PlatformInterface $platform,
         string $model,
     ) {
-        $this->agent = new Agent(
-            $platform,
-            $model,
-        );
+        $this->agent = new Agent($platform, $model);
     }
 
     public function run(string $input): string
     {
         $messages = new MessageBag(
-            Message::forSystem('あなたはPHPについてよく知っているアシスタントです。https://php.net/manual のみを参照して質問に答えてください。回答がわからない場合は推測せずにわからないと答えてください。質問には日本語で答えてください。'),
+            Message::forSystem('あなたはPHPについてよく知っているアシスタントです。WebFetchツールを使ってhttps://php.net/manual から情報を取得して質問に答えてください。回答がわからない場合は推測せずにわからないと答えてください。質問には日本語で答えてください。'),
             Message::ofUser($input),
         );
-        $result = $this->agent->call(new MessageBag(...$messages));
+        $result = $this->agent->call(new MessageBag(...$messages), ['allowed_tools' => ['WebFetch']]);
 
         $resultContent = $result->getContent();
 
-        //dump($resultContent);
         $output = $resultContent;
 
         if (\is_array($resultContent)) {
@@ -42,7 +38,6 @@ class MyAgent
                 if ($result instanceof TextResult) {
                     $output = $result->getContent();
                 }
-
             }
         }
 
