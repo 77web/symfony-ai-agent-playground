@@ -1,0 +1,19 @@
+{
+    "name": "77web/symfony-ai-playground",
+    "autoload": {
+        "psr-4": {
+            "Nanaweb\\SymfonyAiPlayground\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "77web",
+            "email": "hishida77web@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "8.5",
+        "symfony/ai-agent": "^0.9.0",
+        "symfony/ai-store": "^0.9.0"
+    }
+}
